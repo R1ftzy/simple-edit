@@ -1,7 +1,12 @@
 # Changelog
 
+## v0.4.1
+- Renamed clearScreen to startDrawing
+- Separated header and body rendering
+- Switched to `_write()` instead of using `printf()`
+  
 ## v0.4.0
-- Switched to ANSI escape sequences instead of using ```system("cls")```
+- Switched to ANSI escape sequences instead of using `system("cls")`
 - Editor now opens in full-screen mode for ANSI supported terminals
 
 ## v0.3.2
