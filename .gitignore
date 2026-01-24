@@ -1,4 +1,5 @@
 *.exe
 *.o
 test.txt
+untitled.txt
 .vscode/

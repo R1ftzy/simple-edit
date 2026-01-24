@@ -2,8 +2,8 @@ CC      := gcc
 TARGET  := sedit.exe
 SRC     := src/main.c
 
-CFLAGS_DEV  := -g -O0 -Wall -Wextra -Wconversion -Wsign-conversion -Werror -pedantic
-CFLAGS_RELEASE := -O2 -s -Wall -Wextra -Wconversion -Wsign-conversion -Werror -pedantic
+CFLAGS_DEV  := -g -O0 -DDEV -Wall -Wextra -Wconversion -Wsign-conversion -Werror -pedantic
+CFLAGS_RELEASE := -O2 -s -Wall -pedantic
 
 all: release
 
