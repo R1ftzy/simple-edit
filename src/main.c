@@ -46,15 +46,15 @@ typedef struct
 
 static Editor E;
 
-bool enable_ansi();
+bool enable_ansi(void);
 bool ansi_support = false;
-void startDrawing();
+void startDrawing(void);
 int bufferLoad(FILE *file);
-void drawBuffer();
-void drawHeader();
-void shiftRight();
-void shiftLeft();
-int saveFile();
+void drawBuffer(void);
+void drawHeader(void);
+void shiftRight(void);
+void shiftLeft(void);
+int saveFile(void);
 void handleInput(int key);
 void initEditor(void);
 void loadFile(void);
@@ -96,7 +96,7 @@ int main(int argc, char *argv[])
   return 0;
 }
 
-bool enable_ansi()
+bool enable_ansi(void)
 {
     HANDLE hOut = GetStdHandle(STD_OUTPUT_HANDLE);
     if (hOut == INVALID_HANDLE_VALUE)
@@ -111,7 +111,7 @@ bool enable_ansi()
 
     return true;
 }
-void initEditor()
+void initEditor(void)
 {
   E.filename = "untitled.txt";
   E.mode = NORMAL;
@@ -123,7 +123,7 @@ void initEditor()
   E.cursor = 0;
 }
 
-void loadFile()
+void loadFile(void)
 {
   FILE *file = fopen(E.filename, "r");
   if (file)
@@ -232,7 +232,7 @@ void handleInput(int key)
   }
 }
 
-void startDrawing()
+void startDrawing(void)
 {
   if(ansi_support)
     _write(1, "\033[H", 3);
@@ -240,7 +240,7 @@ void startDrawing()
     system("cls");
 }
 
-void drawHeader(){
+void drawHeader(void){
   char header[512];
   int n = snprintf(header, sizeof(header), "##SIMPLE-EDIT VERSION: %s%s\n\n##CURRENT FILE: \"%s\" %s\nINDEX<%d/%d>, MODE = %-20s\n|--[i] INSERT mode, [esc] NORMAL mode, [s] save, [w] save and quit, [q] quit without saving\n~\n~\n", VERSION, BUILD_MODE, E.filename, (E.modified==true)?"(modified)":"          ", E.cursor, E.len, (E.mode==NORMAL)?"NORMAL":"INSERT");
   if (n < 0)
@@ -248,7 +248,7 @@ void drawHeader(){
   _write(1, header, (unsigned int)n);
 }
 
-void drawBuffer()
+void drawBuffer(void)
 {
   if(ansi_support)
   _write(1, "\033[0J", 4);
@@ -257,12 +257,12 @@ void drawBuffer()
   _write(1, E.buffer+E.cursor, (unsigned int)E.len-(unsigned int)E.cursor);
 }
 
-void shiftRight()
+void shiftRight(void)
 {
   memmove(E.buffer + E.cursor + 1, E.buffer + E.cursor, (size_t)E.len - (size_t)E.cursor+1);
 }
 
-void shiftLeft()
+void shiftLeft(void)
 {
   memmove(E.buffer + E.cursor, E.buffer + E.cursor + 1, (size_t)E.len - (size_t)E.cursor);
 }
@@ -277,7 +277,7 @@ int bufferLoad(FILE *file)
   return i;
 }
 
-int saveFile()
+int saveFile(void)
 {
   FILE *file = fopen(E.filename, "w");
   if (!file)
